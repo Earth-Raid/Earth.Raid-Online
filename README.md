@@ -18,17 +18,12 @@ mods cannot reach the internet, so the mod talks to this program on your PC and 
 Las actualizaciones llegan por la misma página de **Add-ons**.
 
 ## Qué envía
-Nada mientras **Online** esté apagado en el juego. Con Online encendido (0.2.x):
-- Comprueba cada minuto que el servidor responde.
-- Lo que buscas en el menú de rallies online (texto y filtros) y, para «rallies cercanos», tu posición **redondeada a
-  unos 10 km**.
-- El nombre del rally que descargas.
+Nada mientras **Online** esté apagado en el juego. Con Online encendido: tu posición redondeada a unos 10 km para
+«rallies cercanos», lo que buscas y los rallies que descargas. Y solo si te pones un apodo, para las clasificaciones:
+el apodo, tus tiempos con su coche y la traza de la pasada dentro del tramo. Todo el detalle, y cómo borrar tus datos,
+en **[PRIVACY.md](PRIVACY.md)**.
 
-No envía tu nombre, tu cuenta ni datos del PC. Los rallies descargados se guardan en tu PC (carpeta de datos del
-companion) para poder reinstalarlos sin conexión. Cuando lleguen las clasificaciones se detallará aquí qué se envía.
-
-*Nothing while Online is off. With Online on: a health check every minute, your searches and filters, your position
-rounded to ~10 km for "nearby rallies", and the id of the rally you download. No name, account or PC data.*
+*Nothing while Online is off. Details and how to delete your data: [PRIVACY.md](PRIVACY.md).*
 
 ## A mano (pruebas)
 ```
