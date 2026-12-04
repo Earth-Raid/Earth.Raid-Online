@@ -1,0 +1,20 @@
+# Una sola vez (4-dic-2026): publica la release v0.1.1 con earth_raid_online.py (servidor de la cuenta del mod).
+name: release-once
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/release-once.yml"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar v0.1.1
+        run: |
+          gh release create v0.1.1 earth_raid_online.py --target "$GITHUB_SHA" --latest \
+            --title "Earth.Raid Online 0.1.1" \
+            --notes "Companion de Earth.Raid Online (servidor de la cuenta del mod). Actualiza desde Add-ons de BeamNG.Earth."
