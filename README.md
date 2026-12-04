@@ -1,6 +1,6 @@
 # Earth.Raid Online
 
-El ayudante que conecta [Earth.Raid](https://github.com/RamiS-RP/Earth.Raid) con su servidor online: rallies de
+El ayudante que conecta [Earth.Raid](https://github.com/Earth-Raid/Earth.Raid) con su servidor online: rallies de
 rally-maps, descarga de rutas KMZ y clasificaciones. BeamNG.drive no deja a los mods salir a internet, así que el mod
 habla con este programa en tu PC (127.0.0.1:47830) y él habla con el servidor por HTTPS.
 
@@ -10,8 +10,8 @@ mods cannot reach the internet, so the mod talks to this program on your PC and 
 **Alpha · un solo archivo Python, solo biblioteca estándar · se ejecuta junto al juego desde Add-ons de BeamNG.Earth**
 
 ## Instalar
-1. Instala Earth.Raid: en BeamNG.Earth, **Add-ons** > **Add from GitHub**, pega `RamiS-RP/Earth.Raid` e **Install**.
-2. Pega `RamiS-RP/Earth.Raid-Online` igual y pulsa **Install**.
+1. Instala Earth.Raid: en BeamNG.Earth, **Add-ons** > **Add from GitHub**, pega `Earth-Raid/Earth.Raid` e **Install**.
+2. Pega `Earth-Raid/Earth.Raid-Online` igual y pulsa **Install**.
 3. Pulsa **Start** y marca **Start with BeamNG.Earth** para que arranque siempre.
 4. En el juego: **Esc** > **Earth.Raid** > **Ajustes** > **Online**. El estado debe decir «Conectado».
 
