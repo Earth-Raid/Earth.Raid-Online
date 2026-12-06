@@ -1,0 +1,30 @@
+# Publica la release cuando cambia el VERSION de earth_raid_online.py en la rama `release` (6-dic-2026).
+# Claude solo sube el .py a esta rama; GitHub crea la release v<VERSION> (completa, no pre-release) con el .py como único
+# asset. Si la etiqueta ya existe no hace nada. Notas: RELEASE_NOTES.md. `main` no se toca.
+name: release
+on:
+  push:
+    branches: [release]
+    paths: [earth_raid_online.py, RELEASE_NOTES.md]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versión
+        id: v
+        run: |
+          V=$(python3 -c "import re;print(re.search(r'^VERSION = \"([^\"]+)\"', open('earth_raid_online.py').read(), re.M).group(1))")
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG ya existe"; exit 0; fi
+          python3 -m py_compile earth_raid_online.py
+          NOTES=RELEASE_NOTES.md; [ -f "$NOTES" ] || { echo "Earth.Raid Online $TAG" > /tmp/n.md; NOTES=/tmp/n.md; }
+          gh release create "$TAG" earth_raid_online.py --title "$TAG" --notes-file "$NOTES" --target release --latest
