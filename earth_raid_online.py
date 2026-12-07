@@ -33,7 +33,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 PROTO = 1
 PORT = 47830
 DEFAULT_SERVER = os.environ.get("EARTH_RAID_ONLINE", "https://earth-raid-online.beamng-earth-raid.workers.dev")
@@ -138,7 +138,9 @@ class Companion:
     OPS = {"hello": "hello", "ping": "ping", "rallies.near": "near", "rallies.search": "search",
            "rallies.facets": "facets", "rally.get": "rally_get", "rally.package": "rally_package",
            "player.get": "player_get", "player.nick": "player_nick", "player.delete": "player_delete",
-           "run.submit": "run_submit", "board.get": "board_get"}
+           "run.submit": "run_submit", "board.get": "board_get",
+           "challenge.get": "challenge_get", "ghost.get": "ghost_get",
+           "report.send": "report_send"}
 
     def __init__(self, server, data_dir):
         self.server = server
@@ -321,6 +323,30 @@ class Companion:
             r["rows"] = [dict(x, me=(x.get("playerId") == m["playerId"])) for x in r.get("rows", [])]
             r["meId"] = m["playerId"]
         return r
+
+    def challenge_get(self, req):
+        # (0.7.0, 7-dic) el reto semanal: el tramo de la semana y su tabla (solo las pasadas de la semana)
+        params = {k: req.get(k) for k in ("class", "limit") if req.get(k) is not None}
+        r = self.query("/v1/challenge", params, ttl=60)
+        m = self.me()
+        if r.get("ok") and m:
+            r = dict(r)
+            r["rows"] = [dict(x, me=(x.get("playerId") == m["playerId"])) for x in r.get("rows", [])]
+            r["meId"] = m["playerId"]
+        return r
+
+    def ghost_get(self, req):
+        # (0.7.0, 7-dic) la traza del mejor tiempo de un tramo, para el coche fantasma
+        params = {k: req.get(k) for k in ("event", "stage", "class", "since", "until") if req.get(k) is not None}
+        return self.query("/v1/ghost", params, ttl=120)
+
+    def report_send(self, req):
+        # (0.7.0, 7-dic) informe de fallo del botón «Informe»: con tu id de piloto (para saber quién), sin la clave
+        m = self.me()
+        payload = {k: req.get(k) for k in ("text", "report", "version") if req.get(k) is not None}
+        if m:
+            payload["playerId"] = m["playerId"]
+        return self.server.post("/v1/report", payload)
 
     def handle(self, req):
         op = req.get("op") if isinstance(req, dict) else None

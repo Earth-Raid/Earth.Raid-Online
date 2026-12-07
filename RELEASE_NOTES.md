@@ -1,7 +1,9 @@
-Earth.Raid Online 0.6.0 — same version number as the server (Worker 0.6.0) from now on.
+Earth.Raid Online 0.7.0 — same version number as the server (Worker 0.7.0).
 
-- Race number linked to your nickname: pick a free one or leave it empty and the server gives you the lowest free number. It shows on the Earth.Raid car's rally plates and in the leaderboard.
-- Your country (flag) goes to the leaderboard next to your name.
-- Leaderboard of an online event session (`session`), already in the repo since 0.4.0.
+- 🐞 **Bug reports from the game:** Earth.Raid → 🐞 Report → Send. Reports go to the developers' list with an automatic priority; repeated ones are grouped.
+- 📅 **Weekly challenge:** a new stage every Monday for everyone, with its own leaderboard.
+- 👻 **Online ghost:** race against the best run of the stage.
+- 🔢 Race number and 🏳️ country are saved with your nickname.
 
-Needs the Earth.Raid mod from the current beta. Update: Add-ons → Earth.Raid Online → Update, then Start.
+Needs Earth.Raid 0.11 or later. Update: Esc → BeamNG.Earth → Add-ons → Earth.Raid Online → Update, then Start.
+Privacy: see PRIVACY.md (bug reports only when you press Send).
